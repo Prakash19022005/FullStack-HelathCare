@@ -19,7 +19,7 @@ import guru.model.DoctorManager;
 
 @RestController
 @RequestMapping("/doctors")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "*")
 public class DoctorController {
 	@Autowired
 	DoctorManager dm;

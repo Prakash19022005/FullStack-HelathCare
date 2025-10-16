@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Apicall, getSession } from './api';
+import { Apicall, getSession, BASEURL } from './api';
 
 class MenuBar extends Component {
     constructor(){
@@ -11,7 +11,7 @@ class MenuBar extends Component {
     {
         let crs=getSession("crsid")
         let data=JSON.stringify({crsid:crs})
-        Apicall("POST", "http://localhost:8057/menus/getmenusbyrole", data, this.loadmenus);
+        Apicall("POST", `${BASEURL}menus/getmenusbyrole`, data, this.loadmenus);
         //callApi("POST","http://localhost:8056/menus/getmenus","",this.loadmenus);
     }
     loadmenus(res)

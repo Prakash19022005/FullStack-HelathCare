@@ -33,6 +33,10 @@ public class HealthUserController {
 
     @PostMapping("/signup")
     public String signup(@RequestBody HealthUser U) {
+        // Force default password to requested value if not provided
+        if (U.getPassword() == null || U.getPassword().isEmpty()) {
+            U.setPassword("123456789");
+        }
         return UM.addUSer(U);
     }
     

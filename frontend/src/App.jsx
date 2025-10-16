@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import './App.css'
-import { Apicall, setSession } from './api.js';
+import { Apicall, setSession, BASEURL } from './api.js';
 
 
 
@@ -97,7 +97,7 @@ userRegistration(){
      password : signuppassword.value,
 
   });
-  Apicall("POST", "http://localhost:8057/healthuser/signup", data, this.getResponse)
+  Apicall("POST", `${BASEURL}healthuser/signup`, data, this.getResponse)
 }
 
 getResponse(res)
@@ -119,7 +119,7 @@ forgetPassword(){
       username.focus();
       return;
   }
-  let url="http://localhost:8057/healthuser/forgetpassword/"+username.value;
+  let url=`${BASEURL}healthuser/forgetpassword/${username.value}`;
   Apicall("GET",url,"",this.forgetpasswordResponse);
 
 }
@@ -162,7 +162,7 @@ forgetpasswordResponse(res)
                 password:password.value
 
             });
-            Apicall("POST","http://localhost:8057/healthuser/signin",data,this.signinResponse);
+            Apicall("POST",`${BASEURL}healthuser/signin`,data,this.signinResponse);
         }
         signinResponse(res){
             let signresp=res.split('::');

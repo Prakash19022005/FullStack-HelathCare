@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Apicall, getSession, setSession } from './api';
+import { Apicall, getSession, setSession, BASEURL } from './api';
 import MyAppointments from './MyAppointments'
 import BookAppointment from './BookAppointment'
 import MedicalRecords from './MedicalRecords';
@@ -29,7 +29,7 @@ class Dashboard extends Component {
 
         }
         let data=JSON.stringify({crsid:crs})
-        Apicall("POST","http://localhost:8057/healthuser/getname",data,this.getnameResponse);
+        Apicall("POST",`${BASEURL}healthuser/getname`,data,this.getnameResponse);
 
     }
     getnameResponse(res)
