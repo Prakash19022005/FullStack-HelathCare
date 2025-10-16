@@ -23,7 +23,10 @@ public class HealthUserManager {
 	{
 		if(UR.validateEmail(U.getEmail())>0)
 			return "401::email id exist";
-		
+		// Ensure default password if empty
+		if (U.getPassword() == null || U.getPassword().isEmpty()) {
+			U.setPassword("123456789");
+		}
 		UR.save(U);
 		return "200::Registration done successfully";
 	}

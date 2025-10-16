@@ -1,4 +1,6 @@
-export const BASEURL="http://localhost:8057/";
+export const BASEURL=(typeof window!=="undefined" && window.__BACKEND_URL__) ||
+  (import.meta?.env?.VITE_BACKEND_URL) ||
+  "http://localhost:8057/";
 export function Apicall(reqmethod, url, data, responseHandler) 
 { 
     var option; 
